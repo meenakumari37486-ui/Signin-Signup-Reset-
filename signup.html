@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="reset.css">
+</head>
+<body>
+
+<h2>Sign Up</h2>
+
+<form onsubmit="return signup()">
+
+    <label>Username:</label>
+    <input type="text" id="username"
+    placeholder="Enter username" required>
+    <br><br>
+
+    <label>Email ID:</label>
+    <input type="email" id="email"
+    placeholder="Enter email ID" required>
+    <br><br>
+
+    <label>Mobile Number:</label>
+    <input type="tel" id="mobile"
+    placeholder="Enter mobile number"
+    pattern="[0-9]{10}" required>
+    <br><br>
+
+    <label>Password:</label>
+    <input type="password" id="password"
+    placeholder="Enter password"
+    oninput="checkPassword()" required>
+
+    <p id="capital">❌ Capital letter (A-Z)</p>
+    <p id="small">❌ Small letter (a-z)</p>
+    <p id="number">❌ Number (0-9)</p>
+    <p id="special">❌ Special character (@#$!)</p>
+    <p id="length">❌ Minimum 8 characters</p>
+
+    <button type="submit">Submit</button>
+
+    <p>Already have an account?
+    <a href="signin.html">Sign In</a></p>
+
+</form>
+
+<h3 id="msg"></h3>
+
+<script>
+
+function checkPassword() {
+
+    let p = document.getElementById("password").value;
+
+    document.getElementById("capital").innerHTML =
+    /[A-Z]/.test(p) ? "✅ Capital letter (A-Z)" : "❌ Capital letter (A-Z)";
+
+    document.getElementById("small").innerHTML =
+    /[a-z]/.test(p) ? "✅ Small letter (a-z)" : "❌ Small letter (a-z)";
+
+    document.getElementById("number").innerHTML =
+    /[0-9]/.test(p) ? "✅ Number (0-9)" : "❌ Number (0-9)";
+
+    document.getElementById("special").innerHTML =
+    /[@#$!%&*]/.test(p) ? "✅ Special character" : "❌ Special character (@#$!)";
+
+    document.getElementById("length").innerHTML =
+    p.length >= 8 ? "✅ Minimum 8 characters" : "❌ Minimum 8 characters";
+}
+
+function signup() {
+
+    let name = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let mobile = document.getElementById("mobile").value;
+    let pass = document.getElementById("password").value;
+
+    let valid = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#$!%&*]).{8,}$/;
+
+    if (!valid.test(pass)) {
+        alert("Please enter a strong password!");
+        return false;
+    }
+
+    let user = {
+        username: name,
+        email: email,
+        mobile: mobile,
+        password: pass
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    document.getElementById("msg").innerHTML =
+    "Registration Successful!";
+
+    document.getElementById("msg").style.color = "green";
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
